@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#141414"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#AA771C"/>
+      <stop offset="100%" stop-color="#85580C"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a1a"/>
+      <stop offset="100%" stop-color="#101010"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  
+  <!-- Canvas Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Pattern -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="0" y1="500" x2="800" y2="500"/>
+    <line x1="160" y1="0" x2="160" y2="600"/>
+    <line x1="320" y1="0" x2="320" y2="600"/>
+    <line x1="480" y1="0" x2="480" y2="600"/>
+    <line x1="640" y1="0" x2="640" y2="600"/>
+  </g>
+
+  <!-- Browser Window Mockup -->
+  <g transform="translate(60, 50)" filter="url(#shadow)">
+    <!-- Browser Frame -->
+    <rect width="680" height="500" rx="14" fill="#0d0d0d" stroke="#2a2a2a" stroke-width="1.5"/>
+    
+    <!-- Browser Top Bar -->
+    <rect width="680" height="42" rx="14" fill="#161616"/>
+    <rect y="28" width="680" height="14" fill="#161616"/>
+    <circle cx="24" cy="21" r="5" fill="#ef4444" opacity="0.8"/>
+    <circle cx="40" cy="21" r="5" fill="#eab308" opacity="0.8"/>
+    <circle cx="56" cy="21" r="5" fill="#22c55e" opacity="0.8"/>
+    
+    <!-- URL Bar -->
+    <rect x="180" y="9" width="320" height="24" rx="6" fill="#080808" stroke="#262626" stroke-width="1"/>
+    <text x="340" y="25" fill="#888888" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" text-anchor="middle" letter-spacing="0.5">https://elewon.net</text>
+    
+    <!-- Elewon Website Content Area -->
+    <g transform="translate(0, 42)">
+      <!-- Navbar inside mockup -->
+      <rect width="680" height="48" fill="#111111" stroke="#222222" stroke-width="0.5"/>
+      <text x="32" y="29" fill="#D4AF37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" letter-spacing="2">ELEWON</text>
+      <g fill="#777777" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10">
+        <text x="360" y="29">Home</text>
+        <text x="410" y="29">Services</text>
+        <text x="475" y="29">Solutions</text>
+        <text x="545" y="29">About</text>
+      </g>
+      <rect x="600" y="14" width="56" height="20" rx="4" fill="#D4AF37"/>
+      <text x="628" y="27" fill="#000000" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" text-anchor="middle">CONTACT</text>
+      
+      <!-- Hero inside mockup -->
+      <rect y="48" width="680" height="410" fill="#090909"/>
+      
+      <!-- Gold Glow behind crest -->
+      <circle cx="340" cy="180" r="110" fill="#AA771C" opacity="0.12"/>
+      
+      <!-- Eagle Crest Representation -->
+      <g transform="translate(340, 160) scale(0.85)">
+        <polygon points="0,-48 4,-34 18,-34 7,-24 11,-10 0,-19 -11,-10 -7,-24 -18,-34 -4,-34" fill="#D4AF37"/>
+        <path d="M0 -15 C20 -35 45 -25 60 10 C40 5 25 15 15 35 C35 25 50 40 45 60 C30 45 15 50 0 70 C-15 50 -30 45 -45 60 C-50 40 -35 25 -15 35 C-25 15 -40 5 -60 10 C-45 -25 -20 -35 0 -15 Z" fill="url(#goldGrad)" opacity="0.9"/>
+        <path d="M-8 65 L45 -40 L55 -32 L2 73 Z" fill="#D4AF37"/>
+        <polygon points="45,-40 68,-38 52,-18" fill="#F3E5AB"/>
+      </g>
+
+      <!-- Headings inside mockup -->
+      <text x="340" y="280" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="1">ELEVATING TO SUCCESS</text>
+      <text x="340" y="306" fill="#888888" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" text-anchor="middle">Corporate Digital Infrastructure &amp; High-Impact Strategic Platforms</text>
+      
+      <!-- Feature Badges -->
+      <g transform="translate(140, 330)">
+        <rect width="120" height="48" rx="8" fill="#141414" stroke="#252525" stroke-width="1"/>
+        <text x="60" y="22" fill="#D4AF37" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">Enterprise Web</text>
+        <text x="60" y="37" fill="#666666" font-family="sans-serif" font-size="8.5" text-anchor="middle">Custom Architecture</text>
+      </g>
+      <g transform="translate(280, 330)">
+        <rect width="120" height="48" rx="8" fill="#141414" stroke="#252525" stroke-width="1"/>
+        <text x="60" y="22" fill="#D4AF37" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">Brand Strategy</text>
+        <text x="60" y="37" fill="#666666" font-family="sans-serif" font-size="8.5" text-anchor="middle">Global Positioning</text>
+      </g>
+      <g transform="translate(420, 330)">
+        <rect width="120" height="48" rx="8" fill="#141414" stroke="#252525" stroke-width="1"/>
+        <text x="60" y="22" fill="#D4AF37" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">Performance</text>
+        <text x="60" y="37" fill="#666666" font-family="sans-serif" font-size="8.5" text-anchor="middle">Lightning Speed</text>
+      </g>
+      
+      <!-- Bottom Badge -->
+      <g transform="translate(250, 400)">
+        <rect width="180" height="24" rx="12" fill="#171717" stroke="#2e2e2e" stroke-width="1"/>
+        <text x="90" y="16" fill="#AAAAAA" font-family="sans-serif" font-size="9" font-weight="600" text-anchor="middle">DEVELOPED BY VEYRO</text>
+      </g>
+    </g>
+  </g>
+</svg>
+
