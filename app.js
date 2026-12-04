@@ -59,7 +59,25 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
-  // --- Active Nav Link on Scroll ---
+  // --- Active Nav Link on Scroll + Sliding Underline Indicator ---
+  const navMenu = document.querySelector('.nav-menu');
+  const navIndicator = document.getElementById('navActiveIndicator');
+
+  const updateNavIndicator = (activeLink) => {
+    if (!navMenu || !navIndicator || !activeLink || window.innerWidth < 992) return;
+    navMenu.classList.add('has-indicator');
+    navIndicator.style.width = `${activeLink.offsetWidth}px`;
+    navIndicator.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+    navIndicator.style.opacity = '1';
+  };
+
+  const initialActive = document.querySelector('.nav-link.active');
+  if (initialActive) updateNavIndicator(initialActive);
+  window.addEventListener('resize', () => {
+    const current = document.querySelector('.nav-link.active');
+    if (current) updateNavIndicator(current);
+  });
+
   const observerOptions = {
     root: null,
     rootMargin: '-20% 0px -70% 0px',
@@ -73,6 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
         navLinks.forEach(link => {
           if (link.getAttribute('href') === `#${id}`) {
             link.classList.add('active');
+            updateNavIndicator(link);
           } else {
             link.classList.remove('active');
           }
@@ -87,12 +106,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const openDrawer = () => {
     mobileDrawer.classList.add('open');
     drawerBackdrop.classList.add('active');
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    if (mobileClose) setTimeout(() => mobileClose.focus(), 100);
   };
 
   const closeDrawer = () => {
     mobileDrawer.classList.remove('open');
     drawerBackdrop.classList.remove('active');
+    if (mobileToggle) {
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      mobileToggle.focus();
+    }
     document.body.style.overflow = '';
   };
 
@@ -137,6 +162,10 @@ document.addEventListener('DOMContentLoaded', () => {
           }, 250);
         }
       });
+
+      setTimeout(() => {
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      }, 280);
     });
   });
 
@@ -216,6 +245,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const id = card.getAttribute('data-project');
       openModal(id);
     });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(card.getAttribute('data-project'));
+      }
+    });
   });
 
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
@@ -242,10 +277,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Scroll smoothly to contact section
+      // Scroll smoothly to contact section (via Lenis when active)
       const contactSection = document.getElementById('contact');
       if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
+        if (window.__veyroLenis) {
+          window.__veyroLenis.scrollTo(contactSection, { offset: -70 });
+        } else {
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
         // Focus the name input
         const nameInput = document.getElementById('fullName');
         if (nameInput) {
@@ -299,10 +338,19 @@ document.addEventListener('DOMContentLoaded', () => {
         isValid = false;
       }
 
+      const submitBtn = document.getElementById('submitFormBtn');
+      const submitLabel = submitBtn ? submitBtn.querySelector('span') : null;
+      const defaultLabel = submitLabel ? submitLabel.textContent : '';
+
       if (!isValid) {
+        const firstErr = enquiryForm.querySelector('.form-input-error');
+        if (firstErr) firstErr.focus();
         showToast('Please fill in all required fields.');
         return;
       }
+
+      if (submitBtn) submitBtn.classList.add('is-loading');
+      if (submitLabel) submitLabel.textContent = 'Preparing WhatsApp Enquiry...';
 
       const customerName = nameInput.value.trim();
       const phoneNumber = phoneInput.value.trim();
@@ -363,6 +411,18 @@ Thank you.`;
       } else {
         showToast('Opening WhatsApp with your enquiry...');
       }
+
+      if (submitBtn) {
+        setTimeout(() => {
+          submitBtn.classList.remove('is-loading');
+          submitBtn.classList.add('is-success');
+          if (submitLabel) submitLabel.textContent = 'Enquiry Prepared — Opening WhatsApp';
+          setTimeout(() => {
+            submitBtn.classList.remove('is-success');
+            if (submitLabel && defaultLabel) submitLabel.textContent = defaultLabel;
+          }, 2600);
+        }, 280);
+      }
     });
   }
 
@@ -370,7 +430,11 @@ Thank you.`;
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.__veyroLenis) {
+        window.__veyroLenis.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
   }
 });

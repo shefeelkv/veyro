@@ -63,6 +63,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   color-scheme: dark;
+  overflow-x: hidden;
 }
 
 body {
@@ -201,7 +202,7 @@ ul, ol {
   font-weight: 600;
   padding: 14px 28px;
   border-radius: var(--radius-full);
-  transition: all var(--transition-normal);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
   white-space: nowrap;
   position: relative;
   overflow: hidden;
@@ -303,6 +304,7 @@ ul, ol {
   display: none;
   align-items: center;
   gap: 32px;
+  position: relative;
 }
 
 @media (min-width: 992px) {
@@ -334,6 +336,25 @@ ul, ol {
   height: 2px;
   background-color: var(--color-white);
   border-radius: var(--radius-full);
+  transition: opacity var(--transition-fast);
+}
+
+.nav-menu.has-indicator .nav-link.active::after {
+  opacity: 0;
+}
+
+.nav-active-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background-color: var(--color-white);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.35s var(--ease-out), width 0.35s var(--ease-out), opacity 0.2s ease;
+  will-change: transform, width;
 }
 
 .nav-actions {
@@ -366,7 +387,7 @@ ul, ol {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 85%;
+  width: 100%;
   max-width: 380px;
   background-color: var(--color-charcoal);
   border-left: 1px solid var(--color-border-subtle);
@@ -375,13 +396,42 @@ ul, ol {
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform var(--transition-normal);
+  transition: transform 0.45s var(--ease-out);
   overflow-y: auto;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .mobile-nav-drawer {
+    max-width: 100%;
+    border-left: none;
+  }
 }
 
 .mobile-nav-drawer.open {
   transform: translateX(0);
 }
+
+.mobile-nav-drawer .mobile-nav-link {
+  opacity: 0;
+  transform: translateX(18px);
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out), color var(--transition-fast);
+}
+
+.mobile-nav-drawer.open .mobile-nav-link {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mobile-nav-drawer.open .mobile-nav-link:nth-child(1) { transition-delay: 0.06s; }
+.mobile-nav-drawer.open .mobile-nav-link:nth-child(2) { transition-delay: 0.09s; }
+.mobile-nav-drawer.open .mobile-nav-link:nth-child(3) { transition-delay: 0.12s; }
+.mobile-nav-drawer.open .mobile-nav-link:nth-child(4) { transition-delay: 0.15s; }
+.mobile-nav-drawer.open .mobile-nav-link:nth-child(5) { transition-delay: 0.18s; }
+.mobile-nav-drawer.open .mobile-nav-link:nth-child(6) { transition-delay: 0.21s; }
+.mobile-nav-drawer.open .mobile-nav-link:nth-child(7) { transition-delay: 0.24s; }
+.mobile-nav-drawer.open .mobile-nav-link:nth-child(8) { transition-delay: 0.27s; }
+.mobile-nav-drawer.open .mobile-nav-link:nth-child(9) { transition-delay: 0.30s; }
 
 .mobile-drawer-header {
   display: flex;
@@ -700,7 +750,7 @@ ul, ol {
   border-radius: var(--radius-md);
   padding: 12px 16px;
   text-align: left;
-  transition: all var(--transition-fast);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
 }
 
 .client-mini-card:hover {
@@ -865,7 +915,7 @@ ul, ol {
   padding: 34px 28px;
   display: flex;
   flex-direction: column;
-  transition: all var(--transition-normal);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
   position: relative;
   overflow: hidden;
 }
@@ -918,7 +968,7 @@ ul, ol {
   align-items: center;
   justify-content: center;
   color: var(--color-white);
-  transition: all var(--transition-fast);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
 }
 
 .service-card:hover .service-icon-box {
@@ -987,7 +1037,7 @@ ul, ol {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--color-white);
-  transition: all var(--transition-fast);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
 }
 
 .service-cta-btn:hover {
@@ -1031,7 +1081,7 @@ ul, ol {
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
   padding: 30px 24px;
-  transition: all var(--transition-normal);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
   display: flex;
   flex-direction: column;
 }
@@ -1053,7 +1103,7 @@ ul, ol {
   justify-content: center;
   color: var(--color-white);
   margin-bottom: 20px;
-  transition: all var(--transition-fast);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
 }
 
 .why-card:hover .why-icon-wrap {
@@ -1099,7 +1149,7 @@ ul, ol {
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: all var(--transition-normal);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
   display: flex;
   flex-direction: column;
 }
@@ -1235,7 +1285,7 @@ ul, ol {
   display: flex;
   flex-direction: column;
   position: relative;
-  transition: all var(--transition-normal);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
 }
 
 .review-card:hover {
@@ -1327,7 +1377,7 @@ ul, ol {
   color: var(--color-muted);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--color-border-subtle);
-  transition: all var(--transition-fast);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
 }
 
 .filter-btn:hover {
@@ -1366,7 +1416,7 @@ ul, ol {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all var(--transition-normal);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
   cursor: pointer;
 }
 
@@ -1506,7 +1556,7 @@ ul, ol {
   display: flex;
   flex-direction: column;
   position: relative;
-  transition: all var(--transition-normal);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
 }
 
 .process-step-card:hover {
@@ -1571,7 +1621,7 @@ ul, ol {
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
   padding: 20px 22px;
-  transition: all var(--transition-fast);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
 }
 
 .contact-channel-card:hover {
@@ -1690,7 +1740,7 @@ ul, ol {
   padding: 12px 16px;
   color: var(--color-white);
   font-size: 0.92rem;
-  transition: all var(--transition-fast);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
 }
 
 .form-input:focus,
@@ -1725,10 +1775,36 @@ ul, ol {
   display: block;
 }
 
+.hero-card-left,
+.hero-card-right,
+.contact-info-col,
+.contact-form-wrap,
+.form-group {
+  min-width: 0;
+}
+
 .form-submit-btn {
   width: 100%;
-  padding: 16px 28px;
-  font-size: 1rem;
+  padding: 16px 24px;
+  font-size: 0.95rem;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 479px) {
+  .contact-form-wrap {
+    padding: 26px 18px;
+  }
+
+  .hero-card-topbar {
+    gap: 10px;
+  }
+
+  .window-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
 }
 
 .form-disclaimer {
@@ -1806,7 +1882,7 @@ ul, ol {
   pointer-events: none;
   opacity: 0;
   transform: translateX(10px);
-  transition: all var(--transition-fast);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
   white-space: nowrap;
 }
 
@@ -1903,7 +1979,7 @@ ul, ol {
   align-items: center;
   justify-content: center;
   z-index: 10;
-  transition: all var(--transition-fast);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
 }
 
 .modal-close-btn:hover {
@@ -2092,7 +2168,7 @@ ul, ol {
   align-items: center;
   gap: 10px;
   opacity: 0;
-  transition: all var(--transition-normal);
+  transition: transform , opacity , background-color , border-color , box-shadow , color ;
   pointer-events: none;
 }
 
@@ -2102,8 +2178,378 @@ ul, ol {
   pointer-events: auto;
 }
 
+/* ==========================================================================
+   PHASE 1: PRELOADER & OPENING HERO MOTION (Transform + Opacity Only)
+   ========================================================================== */
+.veyro-preloader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background-color: var(--color-black);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  will-change: transform;
+}
+
+html.preloader-active .veyro-preloader {
+  display: flex;
+}
+
+html.preloader-active body {
+  overflow: hidden;
+}
+
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.preloader-logo {
+  width: clamp(150px, 28vw, 220px);
+  height: auto;
+  opacity: 0;
+  transform: scale(0.92);
+  will-change: transform, opacity;
+}
+
+.preloader-progress-track {
+  width: clamp(140px, 24vw, 210px);
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.preloader-progress-bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-white);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Line-by-line headline clip wrapper */
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero-line-inner {
+  display: block;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   PHASE 2: SCROLL PROGRESS, LENIS & PROCESS TIMELINE
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), #ffffff);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 1100;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.portfolio-img {
+  will-change: transform;
+}
+
+/* Process Timeline Track + Sequential Step Highlight */
+.process-timeline-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.process-timeline-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--color-white);
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+@media (max-width: 1023px) {
+  .process-timeline {
+    padding-left: 28px;
+  }
+
+  .process-step-card::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 36px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-surface-2);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+}
+
+@media (min-width: 1024px) {
+  .process-timeline {
+    padding-top: 32px;
+  }
+
+  .process-timeline-track {
+    top: 10px;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 2px;
+  }
+
+  .process-timeline-fill {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .process-step-card::before {
+    content: "";
+    position: absolute;
+    top: -26px;
+    left: 26px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-surface-2);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+}
+
+.process-step-card.is-step-active {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: var(--color-surface-2);
+}
+
+.process-step-card.is-step-active::before {
+  background: var(--color-white);
+  border-color: var(--color-white);
+  transform: scale(1.25);
+}
+
+.process-step-card.is-step-active .process-step-num {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ==========================================================================
+   PHASE 3: MICRO-INTERACTIONS, CURSOR, HERO PARTICLES, FORM STATES & FOCUS
+   ========================================================================== */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.7;
+}
+
+@media (max-width: 767px) {
+  .hero-particles {
+    display: none;
+  }
+}
+
+.hero-grid-pattern {
+  animation: grid-drift 28s linear infinite;
+  will-change: transform;
+}
+
+@keyframes grid-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-18px, -18px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Soft glow & GPU-only button transitions */
+.btn {
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+              border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+  will-change: transform;
+}
+
+/* 3D Tilt + Border-Gradient Glow on Cards */
+.service-card,
+.why-card,
+.client-feature-card,
+.review-card,
+.portfolio-card,
+.process-step-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform var(--transition-normal), background-color var(--transition-normal),
+              border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.service-card::after,
+.why-card::after,
+.client-feature-card::after,
+.review-card::after,
+.portfolio-card::after,
+.process-step-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.34), transparent 65%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover::after,
+  .why-card:hover::after,
+  .client-feature-card:hover::after,
+  .review-card:hover::after,
+  .portfolio-card:hover::after,
+  .process-step-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Desktop-only Custom Smooth Cursor */
+.veyro-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor .veyro-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    margin-top: -9px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    background-color: transparent;
+    pointer-events: none;
+    z-index: 2900;
+    mix-blend-mode: difference;
+    opacity: 0;
+    transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out),
+                margin 0.25s var(--ease-out), background-color 0.25s ease, opacity 0.25s ease;
+    will-change: transform;
+  }
+
+  html.has-custom-cursor .veyro-cursor.is-visible {
+    opacity: 1;
+  }
+
+  html.has-custom-cursor .veyro-cursor.is-hovering {
+    width: 38px;
+    height: 38px;
+    margin-left: -19px;
+    margin-top: -19px;
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* Contact Form Loading, Success & Error Shake States */
+.form-input-error {
+  animation: field-shake 0.32s var(--ease-out);
+}
+
+@keyframes field-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.form-submit-btn.is-loading {
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.form-submit-btn.is-loading::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-top-color: #000000;
+  border-radius: 50%;
+  animation: btn-spin 0.7s linear infinite;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+.form-submit-btn.is-success {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+/* Keyboard Accessibility Focus Rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.portfolio-card:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
 /* --- Accessibility & Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
+  .veyro-preloader,
+  .scroll-progress-bar,
+  .hero-particles,
+  .veyro-cursor {
+    display: none !important;
+  }
+
+  .process-timeline-fill,
+  .hero-grid-pattern {
+    transform: none !important;
+    animation: none !important;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

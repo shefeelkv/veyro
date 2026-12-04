@@ -35,6 +35,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   
+  <!-- Session-once Preloader Gate (zero delay on repeat visits or reduced-motion) -->
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced && !sessionStorage.getItem('veyro_preloader_seen')) {
+          document.documentElement.classList.add('preloader-active');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 
@@ -62,10 +74,25 @@
   </script>
 </head>
 <body>
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
 
   <!-- ==========================================
-       NAVIGATION BAR
+       OPENING PRELOADER (Plays once per session)
        ========================================== -->
+  <div class="veyro-preloader" id="veyroPreloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <img src="veyro-logo-kit/veyro-wordmark-black-white.svg" alt="" class="preloader-logo" width="220" height="68">
+      <div class="preloader-progress-track">
+        <div class="preloader-progress-bar" id="preloaderProgressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SITE HEADER & NAVIGATION BAR
+       ========================================== -->
+  <header class="site-header">
   <nav class="navbar" id="mainNavbar" aria-label="Main Navigation">
     <div class="container nav-container">
       <!-- Original VEYRO Wordmark Logo -->
@@ -86,6 +113,7 @@
         <li role="none"><a href="#clients" class="nav-link" role="menuitem">Clients</a></li>
         <li role="none"><a href="#process" class="nav-link" role="menuitem">Process</a></li>
         <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
+        <li class="nav-active-indicator" id="navActiveIndicator" aria-hidden="true"></li>
       </ul>
 
       <!-- Desktop Action CTA -->
@@ -96,7 +124,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </span>
         </a>
-        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">
+        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
       </div>
@@ -135,13 +163,16 @@
       <a href="#contact" class="btn btn-primary" style="width: 100%;">Enquire Now</a>
     </div>
   </aside>
+  </header>
 
+  <main id="mainContent">
   <!-- ==========================================
        HERO SECTION
        ========================================== -->
   <section class="hero-section" id="home">
     <div class="hero-ambient-spotlight"></div>
     <div class="hero-grid-pattern"></div>
+    <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
     
     <div class="container hero-content">
       <!-- Availability Indicator & Kicker -->
@@ -234,7 +265,10 @@
             <div class="hero-card-right">
               <!-- Real Client Mini Card 1: Dental House -->
               <div class="client-mini-card">
-                <img src="assets/clients/dental-house-logo.jpg" alt="Dental House Logo" class="client-mini-thumb">
+                <picture>
+                  <source srcset="assets/clients/dental-house-logo.webp" type="image/webp">
+                  <img src="assets/clients/dental-house-logo.jpg" alt="Dental House Logo" class="client-mini-thumb" width="44" height="44" decoding="async">
+                </picture>
                 <div class="client-mini-info">
                   <h4>Dental House</h4>
                   <p>Oral Health Care Centre · Vattamkulam</p>
@@ -242,7 +276,10 @@
               </div>
               <!-- Real Client Mini Card 2: Elewon -->
               <div class="client-mini-card">
-                <img src="assets/clients/elewon-logo.jpg" alt="Elewon Logo" class="client-mini-thumb">
+                <picture>
+                  <source srcset="assets/clients/elewon-logo.webp" type="image/webp">
+                  <img src="assets/clients/elewon-logo.jpg" alt="Elewon Logo" class="client-mini-thumb" width="44" height="44" decoding="async">
+                </picture>
                 <div class="client-mini-info">
                   <h4>Elewon</h4>
                   <p>Elevating to Success · elewon.net</p>
@@ -250,7 +287,10 @@
               </div>
               <!-- Real Portfolio Snapshot Card: Dental Poster -->
               <div class="client-mini-card">
-                <img src="assets/portfolio/dental-house-poster.jpg" alt="Dental House Poster Design" class="client-mini-thumb">
+                <picture>
+                  <source srcset="assets/portfolio/dental-house-poster.webp" type="image/webp">
+                  <img src="assets/portfolio/dental-house-poster.jpg" alt="Dental House Poster Design" class="client-mini-thumb" width="44" height="44" decoding="async">
+                </picture>
                 <div class="client-mini-info">
                   <h4>Dental Awareness Poster</h4>
                   <p>Creative Campaign Design in Malayalam</p>
@@ -258,7 +298,10 @@
               </div>
               <!-- Real Portfolio Snapshot Card: Vintage Clothing Store POS -->
               <div class="client-mini-card">
-                <img src="assets/portfolio/vintage-clothing-pos.png" alt="Vintage Clothing Store POS Billing System" class="client-mini-thumb" style="object-position: top left;">
+                <picture>
+                  <source srcset="assets/portfolio/vintage-clothing-pos.webp" type="image/webp">
+                  <img src="assets/portfolio/vintage-clothing-pos.png" alt="Vintage Clothing Store POS Billing System" class="client-mini-thumb" width="44" height="44" decoding="async" style="object-position: top left;">
+                </picture>
                 <div class="client-mini-info">
                   <h4>Vintage Clothing Store POS</h4>
                   <p>Real-Time Retail Billing &amp; Inventory App</p>
@@ -740,7 +783,10 @@
         <!-- CLIENT 01: DENTAL HOUSE -->
         <article class="client-feature-card">
           <div class="client-card-banner">
-            <img src="assets/clients/dental-house-logo.jpg" alt="Dental House - Oral Health Care Centre Logo" class="client-logo-stage">
+            <picture>
+              <source srcset="assets/clients/dental-house-logo.webp" type="image/webp">
+              <img src="assets/clients/dental-house-logo.jpg" alt="Dental House - Oral Health Care Centre Logo" class="client-logo-stage" width="180" height="180" loading="lazy" decoding="async">
+            </picture>
           </div>
           <div class="client-card-content">
             <div class="client-badge-row">
@@ -772,7 +818,10 @@
         <!-- CLIENT 02: ELEWON -->
         <article class="client-feature-card">
           <div class="client-card-banner">
-            <img src="assets/clients/elewon-logo.jpg" alt="Elewon - Elevating to Success Logo" class="client-logo-stage">
+            <picture>
+              <source srcset="assets/clients/elewon-logo.webp" type="image/webp">
+              <img src="assets/clients/elewon-logo.jpg" alt="Elewon - Elevating to Success Logo" class="client-logo-stage" width="180" height="180" loading="lazy" decoding="async">
+            </picture>
           </div>
           <div class="client-card-content">
             <div class="client-badge-row">
@@ -804,7 +853,10 @@
         <!-- CLIENT 03: VINTAGE CLOTHING STORE POS -->
         <article class="client-feature-card">
           <div class="client-card-banner" style="padding: 0;">
-            <img src="assets/portfolio/vintage-clothing-pos.png" alt="Vintage Clothing Store POS Billing System Dashboard" style="width: 100%; height: 100%; object-fit: cover; object-position: top center; position: relative; z-index: 2;">
+            <picture style="width: 100%; height: 100%; display: block;">
+              <source srcset="assets/portfolio/vintage-clothing-pos.webp" type="image/webp">
+              <img src="assets/portfolio/vintage-clothing-pos.png" alt="Vintage Clothing Store POS Billing System Dashboard" width="1024" height="486" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: top center; position: relative; z-index: 2;">
+            </picture>
           </div>
           <div class="client-card-content">
             <div class="client-badge-row">
@@ -864,7 +916,10 @@
             "VEYRO transformed our patient communication with clean, eye-catching posters in Malayalam and English. The creative approach made dental health tips easily understandable to our community."
           </blockquote>
           <div class="review-author-wrap">
-            <img src="assets/clients/dental-house-logo.jpg" alt="Dental House Vattamkulam" class="review-client-logo">
+            <picture>
+              <source srcset="assets/clients/dental-house-logo.webp" type="image/webp">
+              <img src="assets/clients/dental-house-logo.jpg" alt="Dental House Vattamkulam" class="review-client-logo" width="48" height="48" loading="lazy" decoding="async">
+            </picture>
             <div class="review-author-meta">
               <h4>Dental House Clinic Team</h4>
               <p>Oral Health Care Centre · Vattamkulam</p>
@@ -886,7 +941,10 @@
             "Working with VEYRO was smooth and transparent from day one. Their attention to design details, responsive layouts, and quick turnaround helped establish a strong digital presence for Elewon."
           </blockquote>
           <div class="review-author-wrap">
-            <img src="assets/clients/elewon-logo.jpg" alt="Elewon Team" class="review-client-logo">
+            <picture>
+              <source srcset="assets/clients/elewon-logo.webp" type="image/webp">
+              <img src="assets/clients/elewon-logo.jpg" alt="Elewon Team" class="review-client-logo" width="48" height="48" loading="lazy" decoding="async">
+            </picture>
             <div class="review-author-meta">
               <h4>Elewon Team</h4>
               <p>Corporate Technology · elewon.net</p>
@@ -926,9 +984,12 @@
       <!-- Projects Grid -->
       <div class="portfolio-grid">
         <!-- Project 01: Dental House Poster (Original Asset) -->
-        <article class="portfolio-card" data-category="creative social" data-project="dental-house-poster">
+        <article class="portfolio-card" data-category="creative social" data-project="dental-house-poster" tabindex="0" role="button" aria-label="Preview Dental House Awareness Poster">
           <div class="portfolio-img-box">
-            <img src="assets/portfolio/dental-house-poster.jpg" alt="Dental House Malayalam Poster Design" class="portfolio-img">
+            <picture style="width: 100%; height: 100%; display: block;">
+              <source srcset="assets/portfolio/dental-house-poster.webp" type="image/webp">
+              <img src="assets/portfolio/dental-house-poster.jpg" alt="Dental House Malayalam Poster Design" class="portfolio-img" width="717" height="907" loading="lazy" decoding="async">
+            </picture>
             <div class="portfolio-overlay">
               <span class="portfolio-view-pill">
                 <span>View Project</span>
@@ -949,9 +1010,12 @@
         </article>
 
         <!-- Project 02: Vintage Clothing Store POS Billing System -->
-        <article class="portfolio-card" data-category="web" data-project="vintage-pos">
+        <article class="portfolio-card" data-category="web" data-project="vintage-pos" tabindex="0" role="button" aria-label="Preview Clothing Store Billing & POS System">
           <div class="portfolio-img-box">
-            <img src="assets/portfolio/vintage-clothing-pos.png" alt="Vintage Clothing Store POS Billing System Dashboard" class="portfolio-img" style="object-position: top center;">
+            <picture style="width: 100%; height: 100%; display: block;">
+              <source srcset="assets/portfolio/vintage-clothing-pos.webp" type="image/webp">
+              <img src="assets/portfolio/vintage-clothing-pos.png" alt="Vintage Clothing Store POS Billing System Dashboard" class="portfolio-img" width="1024" height="486" loading="lazy" decoding="async" style="object-position: top center;">
+            </picture>
             <div class="portfolio-overlay">
               <span class="portfolio-view-pill">
                 <span>View Project</span>
@@ -972,9 +1036,9 @@
         </article>
 
         <!-- Project 03: Elewon Web Platform -->
-        <article class="portfolio-card" data-category="web branding" data-project="elewon-web">
+        <article class="portfolio-card" data-category="web branding" data-project="elewon-web" tabindex="0" role="button" aria-label="Preview Elewon Corporate Platform">
           <div class="portfolio-img-box">
-            <img src="assets/portfolio/elewon-preview.svg" alt="Elewon Digital Platform Preview" class="portfolio-img">
+            <img src="assets/portfolio/elewon-preview.svg" alt="Elewon Digital Platform Preview" class="portfolio-img" width="800" height="600" loading="lazy" decoding="async">
             <div class="portfolio-overlay">
               <span class="portfolio-view-pill">
                 <span>View Project</span>
@@ -995,9 +1059,12 @@
         </article>
 
         <!-- Project 03: Dental House Brand Identity -->
-        <article class="portfolio-card" data-category="branding creative" data-project="dental-house-brand">
+        <article class="portfolio-card" data-category="branding creative" data-project="dental-house-brand" tabindex="0" role="button" aria-label="Preview Dental House Identity System">
           <div class="portfolio-img-box" style="background-color: #070707;">
-            <img src="assets/clients/dental-house-logo.jpg" alt="Dental House Brand Identity System" class="portfolio-img" style="object-fit: contain; padding: 20px;">
+            <picture style="width: 100%; height: 100%; display: block;">
+              <source srcset="assets/clients/dental-house-logo.webp" type="image/webp">
+              <img src="assets/clients/dental-house-logo.jpg" alt="Dental House Brand Identity System" class="portfolio-img" width="1024" height="1024" loading="lazy" decoding="async" style="object-fit: contain; padding: 20px;">
+            </picture>
             <div class="portfolio-overlay">
               <span class="portfolio-view-pill">
                 <span>View Project</span>
@@ -1018,9 +1085,9 @@
         </article>
 
         <!-- Project 05: ATS-Friendly CV Suite -->
-        <article class="portfolio-card" data-category="creative" data-project="ats-cv">
+        <article class="portfolio-card" data-category="creative" data-project="ats-cv" tabindex="0" role="button" aria-label="Preview ATS Executive Resume Suite">
           <div class="portfolio-img-box">
-            <img src="assets/portfolio/ats-cv-preview.svg" alt="ATS Friendly Resume Showcase" class="portfolio-img">
+            <img src="assets/portfolio/ats-cv-preview.svg" alt="ATS Friendly Resume Showcase" class="portfolio-img" width="800" height="600" loading="lazy" decoding="async">
             <div class="portfolio-overlay">
               <span class="portfolio-view-pill">
                 <span>View Project</span>
@@ -1041,9 +1108,9 @@
         </article>
 
         <!-- Project 06: Personalized Wedding & Celebration Portal -->
-        <article class="portfolio-card" data-category="web" data-project="wedding-invite">
+        <article class="portfolio-card" data-category="web" data-project="wedding-invite" tabindex="0" role="button" aria-label="Preview Wedding & Event Websites">
           <div class="portfolio-img-box">
-            <img src="assets/portfolio/wedding-invite-preview.svg" alt="Personalized Wedding Website Preview" class="portfolio-img">
+            <img src="assets/portfolio/wedding-invite-preview.svg" alt="Personalized Wedding Website Preview" class="portfolio-img" width="800" height="600" loading="lazy" decoding="async">
             <div class="portfolio-overlay">
               <span class="portfolio-view-pill">
                 <span>View Project</span>
@@ -1080,6 +1147,9 @@
       </div>
 
       <div class="process-timeline">
+        <div class="process-timeline-track" aria-hidden="true">
+          <div class="process-timeline-fill" id="processTimelineFill"></div>
+        </div>
         <!-- 01 Discover -->
         <div class="process-step-card">
           <div class="process-step-num">01</div>
@@ -1278,6 +1348,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- ==========================================
        FOOTER
@@ -1404,8 +1475,15 @@
     <span id="toastText">Enquiry details copied to clipboard!</span>
   </div>
 
-  <!-- Main JavaScript Controller -->
-  <script src="app.js"></script>
+  <!-- Desktop-only Smooth Cursor Follower -->
+  <div class="veyro-cursor" id="veyroCursor" aria-hidden="true"></div>
+
+  <!-- Vendor Motion Libraries & App Controllers (Deferred) -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="animations.js" defer></script>
 </body>
 </html>
 
