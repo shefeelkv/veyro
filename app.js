@@ -149,6 +149,13 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: 'Authentic Malayalam social media poster campaign for Dental House, Vattamkulam. Designed to demystify cavity fillings and promote healthy smiles with engaging visuals and clear contact details.',
       service: 'Creative Design & Branding'
     },
+    'vintage-pos': {
+      title: 'Vintage Clothing Store — Billing & POS System',
+      category: 'Web Development · Custom Web Application',
+      image: 'assets/portfolio/vintage-clothing-pos.png',
+      desc: 'Full-featured custom retail POS & billing web application built for Vintage Clothing Store. Includes real-time Central DB synchronization across shop devices, Cash/GPay/Card collection tracking, bill history, low-stock alerts, model-wise sales insights, and Profit & Loss statements.',
+      service: 'Web Development'
+    },
     'elewon-web': {
       title: 'Elewon — Corporate Platform & Digital Presence',
       category: 'Web Development & Branding',

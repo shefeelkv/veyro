@@ -1088,6 +1088,12 @@ ul, ol {
   }
 }
 
+@media (min-width: 1100px) {
+  .clients-showcase-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .client-feature-card {
   background: var(--color-surface-1);
   border: 1px solid var(--color-border-subtle);

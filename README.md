@@ -46,6 +46,7 @@ veyro/
 │   │   └── elewon-logo.jpg            # Elewon client logo
 │   └── portfolio/
 │       ├── dental-house-poster.jpg    # Authentic Malayalam dental poster
+│       ├── vintage-clothing-pos.png   # Vintage Clothing Store POS & billing system
 │       ├── elewon-preview.svg         # Elewon platform vector preview
 │       ├── ats-cv-preview.svg         # ATS resume showcase vector preview
 │       ├── wedding-invite-preview.svg # Wedding portal vector preview
@@ -91,3 +92,4 @@ Then visit [http://localhost:3000](http://localhost:3000) in your browser.
 ---
 
 &copy; 2026 VEYRO Digital Solutions. All rights reserved. Built with Creativity. Driven by Technology.
+
