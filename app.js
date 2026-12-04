@@ -170,13 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: 'Complete clinic visual identity, medical logo suite, and promotional styling designed for Dental House Oral Health Care Centre in Vattamkulam.',
       service: 'Creative Design & Branding'
     },
-    'veyro-brand': {
-      title: 'VEYRO — Digital Agency Identity System',
-      category: 'Creative Design & Branding',
-      image: 'assets/portfolio/veyro-identity-preview.svg',
-      desc: 'Minimalist, heavy geometric typography and complete brand identity system for VEYRO Digital Solutions. Designed to work flawlessly across micro-favicons, signage, and responsive digital interfaces.',
-      service: 'Creative Design & Branding'
-    },
     'ats-cv': {
       title: 'ATS-Friendly Executive Resume & CV Suite',
       category: 'Resume & Career Solutions',
