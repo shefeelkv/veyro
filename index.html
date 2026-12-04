@@ -28,22 +28,33 @@
   <link rel="icon" href="veyro-logo-kit/veyro-monogram-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" id="themeColorMeta" content="#F6F5F2">
   
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preload" as="image" href="veyro-logo-kit/veyro-wordmark-black-white.svg">
+
+  <!-- Editorial Typography: Cabinet Grotesk (Display) + Inter (Body) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <!-- Session-once Preloader Gate (zero delay on repeat visits or reduced-motion) -->
+  <!-- Synchronous Theme & Session-Once Preloader Gate -->
   <script>
     (function () {
       try {
+        var saved = localStorage.getItem('veyro_theme');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('themeColorMeta');
+        if (meta && theme === 'dark') meta.setAttribute('content', '#0B0B0C');
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!reduced && !sessionStorage.getItem('veyro_preloader_seen')) {
           document.documentElement.classList.add('preloader-active');
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
     })();
   </script>
 
@@ -61,6 +72,7 @@
     "logo": "veyro-logo-kit/veyro-wordmark-black-white-1200.png",
     "description": "VEYRO Digital Solutions offers creative design, social media management, professional website development, digital marketing, ATS-friendly CV services and affordable digital solutions.",
     "telephone": "+919061545211",
+    "email": "shefeelkv@gmail.com",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
@@ -68,7 +80,8 @@
       "addressCountry": "IN"
     },
     "sameAs": [
-      "https://wa.me/919061545211"
+      "https://wa.me/919061545211",
+      "https://instagram.com/veyro.digitalsolutions"
     ]
   }
   </script>
@@ -90,14 +103,14 @@
   </div>
 
   <!-- ==========================================
-       SITE HEADER & NAVIGATION BAR
+       SITE HEADER & FLOATING PILL NAVIGATION
        ========================================== -->
   <header class="site-header">
   <nav class="navbar" id="mainNavbar" aria-label="Main Navigation">
-    <div class="container nav-container">
-      <!-- Original VEYRO Wordmark Logo -->
+    <div class="nav-pill">
+      <!-- Original VEYRO Wordmark Logo (adapts ink via currentColor) -->
       <a href="#home" class="brand-link" aria-label="VEYRO Digital Solutions Home">
-        <svg class="brand-logo-img" viewBox="0 0 582.54 180" fill="#FFFFFF" role="img" aria-label="VEYRO logo">
+        <svg class="brand-logo-img" viewBox="0 0 582.54 180" fill="currentColor" role="img" aria-label="VEYRO logo">
           <title>VEYRO</title>
           <path d="M40 40 L77.4 40 L95 140 L57.6 140 Z M112.6 40 L150 40 L119.2 140 L95 140 Z M227 40 L227 62 L191.8 62 L191.8 79 L218.2 79 L218.2 101 L191.8 101 L191.8 118 L227 118 L227 140 L169.8 140 L169.8 40 Z M264.4 85 L246.8 40 L273.2 40 L286.4 73.75 L299.6 40 L326 40 L308.4 85 L299.6 85 L299.6 140 L273.2 140 L273.2 85 Z M367.8 140 L345.8 140 L345.8 40 L403 40 L403 96 L400.8 96 L422.8 140 L394.2 140 L372.2 96 L367.8 96 Z M381 62 L367.8 62 L367.8 74 L381 74 Z M542.54 92.45 L542.06 97.34 L541.1 102.15 L539.68 106.84 L537.8 111.38 L535.49 115.71 L532.76 119.78 L529.65 123.58 L526.18 127.05 L522.38 130.16 L518.31 132.89 L513.98 135.2 L509.44 137.08 L504.75 138.5 L499.94 139.46 L495.05 139.94 L490.15 139.94 L485.26 139.46 L480.45 138.5 L475.76 137.08 L471.22 135.2 L466.89 132.89 L462.82 130.16 L459.02 127.05 L455.55 123.58 L452.44 119.78 L449.71 115.71 L447.4 111.38 L445.52 106.84 L444.1 102.15 L443.14 97.34 L442.66 92.45 L442.66 87.55 L443.14 82.66 L444.1 77.85 L445.52 73.16 L447.4 68.62 L449.71 64.29 L452.44 60.22 L455.55 56.42 L459.02 52.95 L462.82 49.84 L466.89 47.11 L471.22 44.8 L475.76 42.92 L480.45 41.5 L485.26 40.54 L490.15 40.06 L495.05 40.06 L499.94 40.54 L504.75 41.5 L509.44 42.92 L513.98 44.8 L518.31 47.11 L522.38 49.84 L526.18 52.95 L529.65 56.42 L532.76 60.22 L535.49 64.29 L537.8 68.62 L539.68 73.16 L541.1 77.85 L542.06 82.66 L542.54 87.55 Z M522.56 88.53 L522.28 85.6 L521.7 82.71 L520.85 79.89 L519.72 77.17 L518.33 74.58 L516.7 72.13 L514.83 69.85 L512.75 67.77 L510.47 65.9 L508.02 64.27 L505.43 62.88 L502.71 61.75 L499.89 60.9 L497 60.32 L494.07 60.04 L491.13 60.04 L488.2 60.32 L485.31 60.9 L482.49 61.75 L479.77 62.88 L477.18 64.27 L474.73 65.9 L472.45 67.77 L470.37 69.85 L468.5 72.13 L466.87 74.58 L465.48 77.17 L464.35 79.89 L463.5 82.71 L462.92 85.6 L462.64 88.53 L462.64 91.47 L462.92 94.4 L463.5 97.29 L464.35 100.11 L465.48 102.83 L466.87 105.42 L468.5 107.87 L470.37 110.15 L472.45 112.23 L474.73 114.1 L477.18 115.73 L479.77 117.12 L482.49 118.25 L485.31 119.1 L488.2 119.68 L491.13 119.96 L494.07 119.96 L497 119.68 L499.89 119.1 L502.71 118.25 L505.43 117.12 L508.02 115.73 L510.47 114.1 L512.75 112.23 L514.83 110.15 L516.7 107.87 L518.33 105.42 L519.72 102.83 L520.85 100.11 L521.7 97.29 L522.28 94.4 L522.56 91.47 Z"/>
         </svg>
@@ -116,16 +129,20 @@
         <li class="nav-active-indicator" id="navActiveIndicator" aria-hidden="true"></li>
       </ul>
 
-      <!-- Desktop Action CTA -->
+      <!-- Desktop Action CTA & Theme Toggle -->
       <div class="nav-actions">
-        <a href="#contact" class="btn btn-primary btn-sm">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle light/dark theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta-btn">
           <span>Let's Talk</span>
           <span class="btn-icon-right">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </span>
         </a>
         <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
       </div>
     </div>
@@ -137,7 +154,7 @@
   <!-- Mobile Navigation Drawer -->
   <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
     <div class="mobile-drawer-header">
-      <svg class="brand-logo-img" viewBox="0 0 582.54 180" fill="#FFFFFF" style="height: 24px;" role="img" aria-label="VEYRO logo">
+      <svg class="brand-logo-img" viewBox="0 0 582.54 180" fill="currentColor" style="height: 24px;" role="img" aria-label="VEYRO logo">
         <path d="M40 40 L77.4 40 L95 140 L57.6 140 Z M112.6 40 L150 40 L119.2 140 L95 140 Z M227 40 L227 62 L191.8 62 L191.8 79 L218.2 79 L218.2 101 L191.8 101 L191.8 118 L227 118 L227 140 L169.8 140 L169.8 40 Z M264.4 85 L246.8 40 L273.2 40 L286.4 73.75 L299.6 40 L326 40 L308.4 85 L299.6 85 L299.6 140 L273.2 140 L273.2 85 Z M367.8 140 L345.8 140 L345.8 40 L403 40 L403 96 L400.8 96 L422.8 140 L394.2 140 L372.2 96 L367.8 96 Z M381 62 L367.8 62 L367.8 74 L381 74 Z M542.54 92.45 L542.06 97.34 L541.1 102.15 L539.68 106.84 L537.8 111.38 L535.49 115.71 L532.76 119.78 L529.65 123.58 L526.18 127.05 L522.38 130.16 L518.31 132.89 L513.98 135.2 L509.44 137.08 L504.75 138.5 L499.94 139.46 L495.05 139.94 L490.15 139.94 L485.26 139.46 L480.45 138.5 L475.76 137.08 L471.22 135.2 L466.89 132.89 L462.82 130.16 L459.02 127.05 L455.55 123.58 L452.44 119.78 L449.71 115.71 L447.4 111.38 L445.52 106.84 L444.1 102.15 L443.14 97.34 L442.66 92.45 L442.66 87.55 L443.14 82.66 L444.1 77.85 L445.52 73.16 L447.4 68.62 L449.71 64.29 L452.44 60.22 L455.55 56.42 L459.02 52.95 L462.82 49.84 L466.89 47.11 L471.22 44.8 L475.76 42.92 L480.45 41.5 L485.26 40.54 L490.15 40.06 L495.05 40.06 L499.94 40.54 L504.75 41.5 L509.44 42.92 L513.98 44.8 L518.31 47.11 L522.38 49.84 L526.18 52.95 L529.65 56.42 L532.76 60.22 L535.49 64.29 L537.8 68.62 L539.68 73.16 L541.1 77.85 L542.06 82.66 L542.54 87.55 Z M522.56 88.53 L522.28 85.6 L521.7 82.71 L520.85 79.89 L519.72 77.17 L518.33 74.58 L516.7 72.13 L514.83 69.85 L512.75 67.77 L510.47 65.9 L508.02 64.27 L505.43 62.88 L502.71 61.75 L499.89 60.9 L497 60.32 L494.07 60.04 L491.13 60.04 L488.2 60.32 L485.31 60.9 L482.49 61.75 L479.77 62.88 L477.18 64.27 L474.73 65.9 L472.45 67.77 L470.37 69.85 L468.5 72.13 L466.87 74.58 L465.48 77.17 L464.35 79.89 L463.5 82.71 L462.92 85.6 L462.64 88.53 L462.64 91.47 L462.92 94.4 L463.5 97.29 L464.35 100.11 L465.48 102.83 L466.87 105.42 L468.5 107.87 L470.37 110.15 L472.45 112.23 L474.73 114.1 L477.18 115.73 L479.77 117.12 L482.49 118.25 L485.31 119.1 L488.2 119.68 L491.13 119.96 L494.07 119.96 L497 119.68 L499.89 119.1 L502.71 118.25 L505.43 117.12 L508.02 115.73 L510.47 114.1 L512.75 112.23 L514.83 110.15 L516.7 107.87 L518.33 105.42 L519.72 102.83 L520.85 100.11 L521.7 97.29 L522.28 94.4 L522.56 91.47 Z"/>
       </svg>
       <button class="mobile-toggle" id="mobileNavClose" aria-label="Close menu">
@@ -167,68 +184,70 @@
 
   <main id="mainContent">
   <!-- ==========================================
-       HERO SECTION
+       HERO SECTION (EDITORIAL 12-COLUMN SPLIT)
        ========================================== -->
   <section class="hero-section" id="home">
-    <div class="hero-ambient-spotlight"></div>
-    <div class="hero-grid-pattern"></div>
+    <div class="hero-ambient-spotlight" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
     <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
-    
-    <div class="container hero-content">
-      <!-- Availability Indicator & Kicker -->
-      <div class="hero-badge-strip">
-        <span class="availability-beacon">
-          <span class="beacon-dot"></span>
-          Available for New Projects
-        </span>
-        <span style="opacity: 0.3;">/</span>
-        <span>DIGITAL SOLUTIONS &amp; CREATIVE STUDIO</span>
-      </div>
 
-      <!-- Main Headline -->
-      <h1 class="hero-title">
-        WE BUILD DIGITAL EXPERIENCES THAT MOVE BUSINESSES FORWARD.
-      </h1>
-
-      <!-- Supporting Description -->
-      <p class="hero-desc">
-        From creative branding and professional websites to digital marketing and social media management, we help businesses build a stronger digital presence.
-      </p>
-
-      <!-- CTA Buttons -->
-      <div class="hero-cta-group">
-        <a href="#services" class="btn btn-primary">
-          <span>Explore Our Services</span>
-          <span class="btn-icon-right">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <!-- Availability Indicator & Kicker -->
+        <div class="hero-badge-strip">
+          <span class="availability-beacon">
+            <span class="beacon-dot"></span>
+            Available for New Projects
           </span>
-        </a>
-        <a href="#contact" class="btn btn-secondary">
-          <span>Let's Talk</span>
-        </a>
+          <span class="badge-sep">/</span>
+          <span>DIGITAL SOLUTIONS &amp; CREATIVE STUDIO</span>
+        </div>
+
+        <!-- Main Headline (3-line editorial display) -->
+        <h1 class="hero-title">
+          WE BUILD DIGITAL EXPERIENCES THAT MOVE BUSINESSES FORWARD.
+        </h1>
+
+        <!-- Supporting Description -->
+        <p class="hero-desc">
+          From creative branding and professional websites to digital marketing and social media management, we help businesses build a stronger digital presence.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-cta-group">
+          <a href="#services" class="btn btn-primary">
+            <span>Explore Our Services</span>
+            <span class="btn-icon-right">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <span>Let's Talk</span>
+          </a>
+        </div>
+
+        <!-- Clean Trust Row -->
+        <div class="hero-features-pill-row">
+          <div class="hero-feature-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Professional Quality</span>
+          </div>
+          <div class="hero-feature-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Budget-Friendly Pricing</span>
+          </div>
+          <div class="hero-feature-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>On-Time Milestone Delivery</span>
+          </div>
+          <div class="hero-feature-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>End-to-End Support</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Hero Value Pill Strip -->
-      <div class="hero-features-pill-row">
-        <div class="hero-feature-item">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span>Professional Quality</span>
-        </div>
-        <div class="hero-feature-item">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span>Budget-Friendly Pricing</span>
-        </div>
-        <div class="hero-feature-item">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span>On-Time Milestone Delivery</span>
-        </div>
-        <div class="hero-feature-item">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span>End-to-End Support</span>
-        </div>
-      </div>
-
-      <!-- Interactive Hero Showcase Card -->
+      <!-- Interactive Floating Workspace Mockup -->
       <div class="hero-stage">
         <div class="hero-card-mock">
           <div class="hero-card-topbar">
@@ -236,11 +255,11 @@
               <span></span><span></span><span></span>
             </div>
             <div class="window-title">VEYRO DIGITAL WORKSPACE · HIGH IMPACT PRODUCTION</div>
-            <div style="font-size: 0.75rem; color: var(--color-muted); font-family: var(--font-mono);">v2.0</div>
+            <div class="window-ver">v2.0</div>
           </div>
           <div class="hero-card-body">
             <div class="hero-card-left">
-              <svg class="hero-card-logo" viewBox="0 0 582.54 180" fill="#FFFFFF" role="img" aria-label="VEYRO logo">
+              <svg class="hero-card-logo" viewBox="0 0 582.54 180" fill="currentColor" role="img" aria-label="VEYRO logo">
                 <path d="M40 40 L77.4 40 L95 140 L57.6 140 Z M112.6 40 L150 40 L119.2 140 L95 140 Z M227 40 L227 62 L191.8 62 L191.8 79 L218.2 79 L218.2 101 L191.8 101 L191.8 118 L227 118 L227 140 L169.8 140 L169.8 40 Z M264.4 85 L246.8 40 L273.2 40 L286.4 73.75 L299.6 40 L326 40 L308.4 85 L299.6 85 L299.6 140 L273.2 140 L273.2 85 Z M367.8 140 L345.8 140 L345.8 40 L403 40 L403 96 L400.8 96 L422.8 140 L394.2 140 L372.2 96 L367.8 96 Z M381 62 L367.8 62 L367.8 74 L381 74 Z M542.54 92.45 L542.06 97.34 L541.1 102.15 L539.68 106.84 L537.8 111.38 L535.49 115.71 L532.76 119.78 L529.65 123.58 L526.18 127.05 L522.38 130.16 L518.31 132.89 L513.98 135.2 L509.44 137.08 L504.75 138.5 L499.94 139.46 L495.05 139.94 L490.15 139.94 L485.26 139.46 L480.45 138.5 L475.76 137.08 L471.22 135.2 L466.89 132.89 L462.82 130.16 L459.02 127.05 L455.55 123.58 L452.44 119.78 L449.71 115.71 L447.4 111.38 L445.52 106.84 L444.1 102.15 L443.14 97.34 L442.66 92.45 L442.66 87.55 L443.14 82.66 L444.1 77.85 L445.52 73.16 L447.4 68.62 L449.71 64.29 L452.44 60.22 L455.55 56.42 L459.02 52.95 L462.82 49.84 L466.89 47.11 L471.22 44.8 L475.76 42.92 L480.45 41.5 L485.26 40.54 L490.15 40.06 L495.05 40.06 L499.94 40.54 L504.75 41.5 L509.44 42.92 L513.98 44.8 L518.31 47.11 L522.38 49.84 L526.18 52.95 L529.65 56.42 L532.76 60.22 L535.49 64.29 L537.8 68.62 L539.68 73.16 L541.1 77.85 L542.06 82.66 L542.54 87.55 Z M522.56 88.53 L522.28 85.6 L521.7 82.71 L520.85 79.89 L519.72 77.17 L518.33 74.58 L516.7 72.13 L514.83 69.85 L512.75 67.77 L510.47 65.9 L508.02 64.27 L505.43 62.88 L502.71 61.75 L499.89 60.9 L497 60.32 L494.07 60.04 L491.13 60.04 L488.2 60.32 L485.31 60.9 L482.49 61.75 L479.77 62.88 L477.18 64.27 L474.73 65.9 L472.45 67.77 L470.37 69.85 L468.5 72.13 L466.87 74.58 L465.48 77.17 L464.35 79.89 L463.5 82.71 L462.92 85.6 L462.64 88.53 L462.64 91.47 L462.92 94.4 L463.5 97.29 L464.35 100.11 L465.48 102.83 L466.87 105.42 L468.5 107.87 L470.37 110.15 L472.45 112.23 L474.73 114.1 L477.18 115.73 L479.77 117.12 L482.49 118.25 L485.31 119.1 L488.2 119.68 L491.13 119.96 L494.07 119.96 L497 119.68 L499.89 119.1 L502.71 118.25 L505.43 117.12 L508.02 115.73 L510.47 114.1 L512.75 112.23 L514.83 110.15 L516.7 107.87 L518.33 105.42 L519.72 102.83 L520.85 100.11 L521.7 97.29 L522.28 94.4 L522.56 91.47 Z"/>
               </svg>
               <h3 class="hero-card-tagline">Turning Ideas Into Digital Experiences.</h3>
@@ -310,13 +329,15 @@
             </div>
           </div>
         </div>
-
-        <!-- Scroll Down Indicator -->
-        <a href="#services" class="hero-scroll-indicator" aria-label="Scroll to services">
-          <span class="scroll-pill"></span>
-          <span>Scroll to Explore</span>
-        </a>
       </div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <div class="container hero-scroll-row">
+      <a href="#services" class="hero-scroll-indicator" aria-label="Scroll to services">
+        <span class="scroll-pill"></span>
+        <span>Scroll to Explore</span>
+      </a>
     </div>
   </section>
 
@@ -388,7 +409,7 @@
   <!-- ==========================================
        SERVICES SECTION (6 DETAILED SERVICES)
        ========================================== -->
-  <section class="section" id="services" style="background-color: #08080a;">
+  <section class="section section-alt" id="services">
     <div class="container">
       <div class="section-header">
         <div class="kicker">Services &amp; Capabilities</div>
@@ -682,15 +703,37 @@
        ========================================== -->
   <section class="section" id="why-us">
     <div class="container">
-      <div class="section-header">
-        <div class="kicker">The VEYRO Difference</div>
-        <h2 class="section-title">Small Details. Big Digital Impact.</h2>
-        <p class="section-desc">
-          We combine the polish of an international creative studio with the responsiveness and honest pricing of a dedicated partner.
-        </p>
-      </div>
+      <div class="why-split">
+        <div class="why-split-left">
+          <div class="section-header">
+            <div class="kicker">The VEYRO Difference</div>
+            <h2 class="section-title">Small Details. Big Digital Impact.</h2>
+            <p class="section-desc">
+              We combine the polish of an international creative studio with the responsiveness and honest pricing of a dedicated partner.
+            </p>
+          </div>
 
-      <div class="why-grid">
+          <div class="why-stats-grid" aria-label="VEYRO Key Metrics">
+            <div class="why-stat-card">
+              <span class="why-stat-num" data-count-to="6" data-pad="2">06</span>
+              <span class="why-stat-lbl">Services</span>
+            </div>
+            <div class="why-stat-card">
+              <span class="why-stat-num" data-count-to="8" data-pad="2">08</span>
+              <span class="why-stat-lbl">Core Pillars</span>
+            </div>
+            <div class="why-stat-card">
+              <span class="why-stat-num" data-count-to="100" data-suffix="%">100%</span>
+              <span class="why-stat-lbl">Custom Tailored</span>
+            </div>
+            <div class="why-stat-card">
+              <span class="why-stat-num" data-count-to="5.0" data-decimals="1">5.0</span>
+              <span class="why-stat-lbl">Client Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-grid">
         <!-- 1. Affordable Pricing -->
         <div class="why-card">
           <div class="why-icon-wrap">
@@ -763,13 +806,14 @@
           <p class="why-card-desc">Our partnership doesn't end on delivery. We provide post-launch assistance, file backups, and continuous guidance.</p>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
   <!-- ==========================================
        OUR CLIENTS SECTION (ORIGINAL CLIENT ASSETS)
        ========================================== -->
-  <section class="section" id="clients" style="background-color: #08080a;">
+  <section class="section section-alt" id="clients">
     <div class="container">
       <div class="section-header">
         <div class="kicker">Client Showcase</div>
@@ -783,10 +827,12 @@
         <!-- CLIENT 01: DENTAL HOUSE -->
         <article class="client-feature-card">
           <div class="client-card-banner">
-            <picture>
-              <source srcset="assets/clients/dental-house-logo.webp" type="image/webp">
-              <img src="assets/clients/dental-house-logo.jpg" alt="Dental House - Oral Health Care Centre Logo" class="client-logo-stage" width="180" height="180" loading="lazy" decoding="async">
-            </picture>
+            <div class="client-logo-tile">
+              <picture>
+                <source srcset="assets/clients/dental-house-logo.webp" type="image/webp">
+                <img src="assets/clients/dental-house-logo.jpg" alt="Dental House - Oral Health Care Centre Logo" class="client-logo-stage" width="180" height="180" loading="lazy" decoding="async">
+              </picture>
+            </div>
           </div>
           <div class="client-card-content">
             <div class="client-badge-row">
@@ -818,10 +864,12 @@
         <!-- CLIENT 02: ELEWON -->
         <article class="client-feature-card">
           <div class="client-card-banner">
-            <picture>
-              <source srcset="assets/clients/elewon-logo.webp" type="image/webp">
-              <img src="assets/clients/elewon-logo.jpg" alt="Elewon - Elevating to Success Logo" class="client-logo-stage" width="180" height="180" loading="lazy" decoding="async">
-            </picture>
+            <div class="client-logo-tile">
+              <picture>
+                <source srcset="assets/clients/elewon-logo.webp" type="image/webp">
+                <img src="assets/clients/elewon-logo.jpg" alt="Elewon - Elevating to Success Logo" class="client-logo-stage" width="180" height="180" loading="lazy" decoding="async">
+              </picture>
+            </div>
           </div>
           <div class="client-card-content">
             <div class="client-badge-row">
@@ -852,11 +900,13 @@
 
         <!-- CLIENT 03: VINTAGE CLOTHING STORE POS -->
         <article class="client-feature-card">
-          <div class="client-card-banner" style="padding: 0;">
-            <picture style="width: 100%; height: 100%; display: block;">
-              <source srcset="assets/portfolio/vintage-clothing-pos.webp" type="image/webp">
-              <img src="assets/portfolio/vintage-clothing-pos.png" alt="Vintage Clothing Store POS Billing System Dashboard" width="1024" height="486" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: top center; position: relative; z-index: 2;">
-            </picture>
+          <div class="client-card-banner client-card-banner-screen">
+            <div class="client-browser-tile">
+              <picture style="width: 100%; height: 100%; display: block;">
+                <source srcset="assets/portfolio/vintage-clothing-pos.webp" type="image/webp">
+                <img src="assets/portfolio/vintage-clothing-pos.png" alt="Vintage Clothing Store POS Billing System Dashboard" width="1024" height="486" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: top center;">
+              </picture>
+            </div>
           </div>
           <div class="client-card-content">
             <div class="client-badge-row">
@@ -962,7 +1012,7 @@
   <!-- ==========================================
        OUR WORK / PORTFOLIO
        ========================================== -->
-  <section class="section" id="work" style="background-color: #08080a;">
+  <section class="section section-alt" id="work">
     <div class="container">
       <div class="section-header text-center">
         <div class="kicker">Selected Work</div>
@@ -1086,8 +1136,11 @@
 
         <!-- Project 05: ATS-Friendly CV Suite -->
         <article class="portfolio-card" data-category="creative" data-project="ats-cv" tabindex="0" role="button" aria-label="Preview ATS Executive Resume Suite">
-          <div class="portfolio-img-box">
-            <img src="assets/portfolio/ats-cv-preview.svg" alt="ATS Friendly Resume Showcase" class="portfolio-img" width="800" height="600" loading="lazy" decoding="async">
+          <div class="portfolio-img-box" style="background-color: #FFFFFF;">
+            <picture style="width: 100%; height: 100%; display: block;">
+              <source srcset="assets/portfolio/ats-cv-demo.webp" type="image/webp">
+              <img src="assets/portfolio/ats-cv-demo.png" alt="ATS Friendly Resume Showcase" class="portfolio-img" width="603" height="837" loading="lazy" decoding="async" style="object-position: top center;">
+            </picture>
             <div class="portfolio-overlay">
               <span class="portfolio-view-pill">
                 <span>View Project</span>
@@ -1110,7 +1163,10 @@
         <!-- Project 06: Personalized Wedding & Celebration Portal -->
         <article class="portfolio-card" data-category="web" data-project="wedding-invite" tabindex="0" role="button" aria-label="Preview Wedding & Event Websites">
           <div class="portfolio-img-box">
-            <img src="assets/portfolio/wedding-invite-preview.svg" alt="Personalized Wedding Website Preview" class="portfolio-img" width="800" height="600" loading="lazy" decoding="async">
+            <picture style="width: 100%; height: 100%; display: block;">
+              <source srcset="assets/portfolio/wedding-invite-demo.webp" type="image/webp">
+              <img src="assets/portfolio/wedding-invite-demo.jpg" alt="Personalized Wedding Website Preview" class="portfolio-img" width="736" height="736" loading="lazy" decoding="async" style="object-position: center;">
+            </picture>
             <div class="portfolio-overlay">
               <span class="portfolio-view-pill">
                 <span>View Project</span>
@@ -1134,56 +1190,121 @@
   </section>
 
   <!-- ==========================================
-       HOW WE WORK (4-STEP PROCESS)
+       INFINITE EDITORIAL MARQUEE STRIP
+       ========================================== -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-item">Creative Design &amp; Branding</span>
+        <span class="marquee-sep">&bull;</span>
+        <span class="marquee-item">Social Media Management</span>
+        <span class="marquee-sep">&bull;</span>
+        <span class="marquee-item">Web Development</span>
+        <span class="marquee-sep">&bull;</span>
+        <span class="marquee-item">Digital Marketing</span>
+        <span class="marquee-sep">&bull;</span>
+        <span class="marquee-item">ATS-Friendly CV Services</span>
+        <span class="marquee-sep">&bull;</span>
+        <span class="marquee-item">Turning Ideas Into Digital Experiences</span>
+        <span class="marquee-sep">&bull;</span>
+      </div>
+      <div class="marquee-group">
+        <span class="marquee-item">Creative Design &amp; Branding</span>
+        <span class="marquee-sep">&bull;</span>
+        <span class="marquee-item">Social Media Management</span>
+        <span class="marquee-sep">&bull;</span>
+        <span class="marquee-item">Web Development</span>
+        <span class="marquee-sep">&bull;</span>
+        <span class="marquee-item">Digital Marketing</span>
+        <span class="marquee-sep">&bull;</span>
+        <span class="marquee-item">ATS-Friendly CV Services</span>
+        <span class="marquee-sep">&bull;</span>
+        <span class="marquee-item">Turning Ideas Into Digital Experiences</span>
+        <span class="marquee-sep">&bull;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       HOW WE WORK (4-STEP STICKY STORYTELLING PROCESS)
        ========================================== -->
   <section class="section" id="process">
     <div class="container">
-      <div class="section-header">
-        <div class="kicker">Working Process</div>
-        <h2 class="section-title">How We Work.</h2>
-        <p class="section-desc">
-          A transparent, streamlined collaboration from initial conversation to live execution.
-        </p>
-      </div>
+      <div class="process-split">
+        <div class="process-sticky-col">
+          <div class="section-header">
+            <div class="kicker">Working Process</div>
+            <h2 class="section-title">How We Work.</h2>
+            <p class="section-desc">
+              A transparent, streamlined collaboration from initial conversation to live execution.
+            </p>
+          </div>
 
-      <div class="process-timeline">
-        <div class="process-timeline-track" aria-hidden="true">
-          <div class="process-timeline-fill" id="processTimelineFill"></div>
-        </div>
-        <!-- 01 Discover -->
-        <div class="process-step-card">
-          <div class="process-step-num">01</div>
-          <h3 class="process-step-title">Discover</h3>
-          <p class="process-step-desc">
-            We understand your business, goals and requirements through an initial WhatsApp or phone consultation.
-          </p>
-        </div>
-
-        <!-- 02 Plan -->
-        <div class="process-step-card">
-          <div class="process-step-num">02</div>
-          <h3 class="process-step-title">Plan</h3>
-          <p class="process-step-desc">
-            We develop the right creative and technical strategy, outlining wireframes, design concepts, and transparent milestones.
-          </p>
+          <div class="process-active-readout" id="processActiveReadout" aria-live="polite">
+            <div class="process-readout-meta">
+              <span class="process-readout-index" id="processReadoutIndex">01 / 04</span>
+              <span class="process-readout-name" id="processReadoutName">Discover</span>
+            </div>
+            <div class="process-readout-bar" aria-hidden="true">
+              <div class="process-readout-bar-fill" id="processReadoutBar"></div>
+            </div>
+          </div>
         </div>
 
-        <!-- 03 Create -->
-        <div class="process-step-card">
-          <div class="process-step-num">03</div>
-          <h3 class="process-step-title">Create</h3>
-          <p class="process-step-desc">
-            Our team brings your ideas to life with pixel-perfect designs, responsive code, and collaborative revisions.
-          </p>
-        </div>
+        <div class="process-story-col">
+          <div class="process-timeline">
+            <div class="process-timeline-track" aria-hidden="true">
+              <div class="process-timeline-fill" id="processTimelineFill"></div>
+            </div>
 
-        <!-- 04 Deliver -->
-        <div class="process-step-card">
-          <div class="process-step-num">04</div>
-          <h3 class="process-step-title">Deliver</h3>
-          <p class="process-step-desc">
-            We deliver professional results and support your growth with continuous backups, guidance, and launch support.
-          </p>
+            <!-- 01 Discover -->
+            <div class="process-step-card is-step-active" data-step-index="01" data-step-title="Discover">
+              <span class="process-step-dot" aria-hidden="true"></span>
+              <div class="process-step-head">
+                <div class="process-step-num">01</div>
+                <h3 class="process-step-title">Discover</h3>
+              </div>
+              <p class="process-step-desc">
+                We understand your business, goals and requirements through an initial WhatsApp or phone consultation.
+              </p>
+            </div>
+
+            <!-- 02 Plan -->
+            <div class="process-step-card" data-step-index="02" data-step-title="Plan">
+              <span class="process-step-dot" aria-hidden="true"></span>
+              <div class="process-step-head">
+                <div class="process-step-num">02</div>
+                <h3 class="process-step-title">Plan</h3>
+              </div>
+              <p class="process-step-desc">
+                We develop the right creative and technical strategy, outlining wireframes, design concepts, and transparent milestones.
+              </p>
+            </div>
+
+            <!-- 03 Create -->
+            <div class="process-step-card" data-step-index="03" data-step-title="Create">
+              <span class="process-step-dot" aria-hidden="true"></span>
+              <div class="process-step-head">
+                <div class="process-step-num">03</div>
+                <h3 class="process-step-title">Create</h3>
+              </div>
+              <p class="process-step-desc">
+                Our team brings your ideas to life with pixel-perfect designs, responsive code, and collaborative revisions.
+              </p>
+            </div>
+
+            <!-- 04 Deliver -->
+            <div class="process-step-card" data-step-index="04" data-step-title="Deliver">
+              <span class="process-step-dot" aria-hidden="true"></span>
+              <div class="process-step-head">
+                <div class="process-step-num">04</div>
+                <h3 class="process-step-title">Deliver</h3>
+              </div>
+              <p class="process-step-desc">
+                We deliver professional results and support your growth with continuous backups, guidance, and launch support.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1192,7 +1313,7 @@
   <!-- ==========================================
        CONTACT & ENQUIRY SECTION (WHATSAPP INTEGRATION)
        ========================================== -->
-  <section class="section" id="contact" style="background-color: #08080a;">
+  <section class="section section-alt" id="contact">
     <div class="container">
       <div class="contact-grid">
         <!-- Left: Contact Details -->
@@ -1206,8 +1327,8 @@
           </div>
 
           <div class="contact-card-list">
-            <!-- WhatsApp Card -->
-            <a href="https://wa.me/919061545211?text=Hello%20VEYRO%20Team!%20I%20would%20like%20to%20enquire%20about%20your%20digital%20services.%20Please%20share%20more%20details." target="_blank" rel="noopener" class="contact-channel-card">
+            <!-- WhatsApp Card (Primary Option) -->
+            <a href="https://wa.me/919061545211?text=Hello%20VEYRO%20Team!%20I%20would%20like%20to%20enquire%20about%20your%20digital%20services.%20Please%20share%20more%20details." target="_blank" rel="noopener" class="contact-channel-card contact-channel-primary">
               <div class="channel-icon-box whatsapp-bg">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               </div>
@@ -1216,6 +1337,9 @@
                 <p>+91 90615 45211</p>
                 <span>Instant chat &amp; quote</span>
               </div>
+              <span class="channel-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </span>
             </a>
 
             <!-- Direct Phone -->
@@ -1228,23 +1352,29 @@
                 <p>+91 90615 45211</p>
                 <span>Direct voice call</span>
               </div>
+              <span class="channel-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </span>
             </a>
 
             <!-- Email Card -->
-            <a href="mailto:contact@veyro.com" class="contact-channel-card">
+            <a href="mailto:shefeelkv@gmail.com" class="contact-channel-card">
               <div class="channel-icon-box">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
               </div>
               <div class="channel-details">
                 <h4>Email Inquiries</h4>
-                <p>contact@veyro.com</p>
+                <p>shefeelkv@gmail.com</p>
                 <span>Formal proposals &amp; RFPs</span>
               </div>
+              <span class="channel-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </span>
             </a>
           </div>
         </div>
 
-        <!-- Right: Modern Enquiry Form -->
+        <!-- Right: Editorial Floating-Label Enquiry Form -->
         <div class="contact-form-wrap">
           <div class="form-header">
             <h3>Start an Enquiry</h3>
@@ -1254,34 +1384,33 @@
           <form id="enquiryForm" class="enquiry-form" novalidate>
             <!-- Row 1: Name & Phone -->
             <div class="form-row">
-              <div class="form-group">
-                <label for="fullName" class="form-label">Full Name <span class="req">*</span></label>
-                <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Rahul Menon" required>
+              <div class="form-group floating-field">
+                <input type="text" id="fullName" name="fullName" class="form-input" placeholder=" " required>
+                <label for="fullName" class="form-label floating-label">Full Name <span class="req">*</span></label>
                 <span class="error-text">Please enter your name</span>
               </div>
-              <div class="form-group">
-                <label for="phoneNumber" class="form-label">Phone Number <span class="req">*</span></label>
-                <input type="tel" id="phoneNumber" name="phoneNumber" class="form-input" placeholder="e.g. +91 98765 43210" required>
+              <div class="form-group floating-field">
+                <input type="tel" id="phoneNumber" name="phoneNumber" class="form-input" placeholder=" " required>
+                <label for="phoneNumber" class="form-label floating-label">Phone Number <span class="req">*</span></label>
                 <span class="error-text">Please enter a valid phone number</span>
               </div>
             </div>
 
             <!-- Row 2: Email & Business Name -->
             <div class="form-row">
-              <div class="form-group">
-                <label for="emailAddress" class="form-label">Email Address (Optional)</label>
-                <input type="email" id="emailAddress" name="emailAddress" class="form-input" placeholder="name@company.com">
+              <div class="form-group floating-field">
+                <input type="email" id="emailAddress" name="emailAddress" class="form-input" placeholder=" ">
+                <label for="emailAddress" class="form-label floating-label">Email Address (Optional)</label>
               </div>
-              <div class="form-group">
-                <label for="businessName" class="form-label">Business / Organization Name</label>
-                <input type="text" id="businessName" name="businessName" class="form-input" placeholder="e.g. Acme Clinics / Elewon">
+              <div class="form-group floating-field">
+                <input type="text" id="businessName" name="businessName" class="form-input" placeholder=" ">
+                <label for="businessName" class="form-label floating-label">Business / Organization Name</label>
               </div>
             </div>
 
             <!-- Row 3: Service Selection & Budget -->
             <div class="form-row">
-              <div class="form-group">
-                <label for="serviceSelect" class="form-label">Service Interested In <span class="req">*</span></label>
+              <div class="form-group floating-field floating-field-select">
                 <select id="serviceSelect" name="serviceSelect" class="form-select" required>
                   <option value="Creative Design &amp; Branding">Creative Design &amp; Branding</option>
                   <option value="Poster Designing">Poster Designing</option>
@@ -1293,9 +1422,9 @@
                   <option value="Wedding Invitation Websites">Wedding Invitation Websites</option>
                   <option value="Other Services">Other Services</option>
                 </select>
+                <label for="serviceSelect" class="form-label floating-label">Service Interested In <span class="req">*</span></label>
               </div>
-              <div class="form-group">
-                <label for="budgetSelect" class="form-label">Project Budget (Optional)</label>
+              <div class="form-group floating-field floating-field-select">
                 <select id="budgetSelect" name="budgetSelect" class="form-select">
                   <option value="Budget-Friendly / Starter" selected>Budget-Friendly / Starter (Most Affordable)</option>
                   <option value="Standard Business Package">Standard Business Package</option>
@@ -1303,18 +1432,19 @@
                   <option value="Enterprise / Custom Scale">Enterprise / Custom Scale</option>
                   <option value="Student Package (Special Discount)">Student Package (Special Discount)</option>
                 </select>
+                <label for="budgetSelect" class="form-label floating-label">Project Budget (Optional)</label>
               </div>
             </div>
 
             <!-- Row 4: Project Details -->
-            <div class="form-group">
-              <label for="projectDetails" class="form-label">Project Details / Message <span class="req">*</span></label>
-              <textarea id="projectDetails" name="projectDetails" class="form-textarea" placeholder="Tell us about your requirements, timeline, and current business presence..." required></textarea>
+            <div class="form-group floating-field">
+              <textarea id="projectDetails" name="projectDetails" class="form-textarea" placeholder=" " required></textarea>
+              <label for="projectDetails" class="form-label floating-label">Project Details / Message <span class="req">*</span></label>
               <span class="error-text">Please provide details about your project</span>
             </div>
 
-            <!-- Submit Button -->
-            <button type="submit" class="btn btn-whatsapp form-submit-btn" id="submitFormBtn">
+            <!-- Primary WhatsApp Submit Button -->
+            <button type="submit" class="btn btn-whatsapp btn-lg form-submit-btn" id="submitFormBtn">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               <span>Connect on WhatsApp (+91 90615 45211)</span>
             </button>
@@ -1329,7 +1459,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                 <span>Enquiry Prepared!</span>
               </div>
-              <p style="font-size: 0.82rem; color: var(--color-muted); margin-bottom: 8px;">
+              <p class="fallback-desc">
                 If WhatsApp didn't open automatically, you can copy the message below and send it to <strong>+91 90615 45211</strong>:
               </p>
               <div class="fallback-preview-box" id="fallbackPreview"></div>
@@ -1351,12 +1481,12 @@
   </main>
 
   <!-- ==========================================
-       FOOTER
+       DARK CONTRAST EDITORIAL FOOTER
        ========================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <!-- Brand Info -->
+        <!-- Brand Info & Socials -->
         <div class="footer-brand-col">
           <a href="#home" aria-label="VEYRO Digital Solutions">
             <svg class="footer-logo" viewBox="0 0 582.54 180" fill="#FFFFFF" role="img" aria-label="VEYRO logo">
@@ -1368,6 +1498,21 @@
           </p>
           <div class="footer-statement">
             Built with Creativity. Driven by Technology.
+          </div>
+
+          <div class="footer-socials" aria-label="Social and direct contact channels">
+            <a href="https://wa.me/919061545211" target="_blank" rel="noopener" class="footer-social-btn" aria-label="VEYRO on WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+            <a href="https://instagram.com/veyro.digitalsolutions" target="_blank" rel="noopener" class="footer-social-btn" aria-label="VEYRO on Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="mailto:shefeelkv@gmail.com" class="footer-social-btn" aria-label="Email VEYRO">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </a>
+            <a href="tel:+919061545211" class="footer-social-btn" aria-label="Call VEYRO">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </a>
           </div>
         </div>
 
@@ -1403,17 +1548,24 @@
           <h4>Connect</h4>
           <ul class="footer-links-list">
             <li>
-              <a href="https://wa.me/919061545211" target="_blank" rel="noopener" class="footer-link" style="display: inline-flex; align-items: center; gap: 8px;">
+              <a href="https://wa.me/919061545211" target="_blank" rel="noopener" class="footer-link footer-link-icon">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 <span>WhatsApp: +91 90615 45211</span>
               </a>
             </li>
             <li><a href="tel:+919061545211" class="footer-link">Phone: +91 90615 45211</a></li>
-            <li><a href="mailto:contact@veyro.com" class="footer-link">Email: contact@veyro.com</a></li>
-            <li><a href="https://instagram.com/veyro" target="_blank" rel="noopener" class="footer-link">Instagram: @veyro</a></li>
-            <li><span style="font-size: 0.82rem; color: var(--color-muted-dark);">Location: Kerala, India</span></li>
+            <li><a href="mailto:shefeelkv@gmail.com" class="footer-link">Email: shefeelkv@gmail.com</a></li>
+            <li><a href="https://instagram.com/veyro.digitalsolutions" target="_blank" rel="noopener" class="footer-link">Instagram: @veyro.digitalsolutions</a></li>
+            <li><span class="footer-location">Location: Kerala, India</span></li>
           </ul>
         </div>
+      </div>
+
+      <!-- Oversized Editorial Wordmark Stage -->
+      <div class="footer-wordmark-stage" aria-hidden="true">
+        <svg class="footer-giant-wordmark" viewBox="0 0 582.54 180" fill="currentColor">
+          <path d="M40 40 L77.4 40 L95 140 L57.6 140 Z M112.6 40 L150 40 L119.2 140 L95 140 Z M227 40 L227 62 L191.8 62 L191.8 79 L218.2 79 L218.2 101 L191.8 101 L191.8 118 L227 118 L227 140 L169.8 140 L169.8 40 Z M264.4 85 L246.8 40 L273.2 40 L286.4 73.75 L299.6 40 L326 40 L308.4 85 L299.6 85 L299.6 140 L273.2 140 L273.2 85 Z M367.8 140 L345.8 140 L345.8 40 L403 40 L403 96 L400.8 96 L422.8 140 L394.2 140 L372.2 96 L367.8 96 Z M381 62 L367.8 62 L367.8 74 L381 74 Z M542.54 92.45 L542.06 97.34 L541.1 102.15 L539.68 106.84 L537.8 111.38 L535.49 115.71 L532.76 119.78 L529.65 123.58 L526.18 127.05 L522.38 130.16 L518.31 132.89 L513.98 135.2 L509.44 137.08 L504.75 138.5 L499.94 139.46 L495.05 139.94 L490.15 139.94 L485.26 139.46 L480.45 138.5 L475.76 137.08 L471.22 135.2 L466.89 132.89 L462.82 130.16 L459.02 127.05 L455.55 123.58 L452.44 119.78 L449.71 115.71 L447.4 111.38 L445.52 106.84 L444.1 102.15 L443.14 97.34 L442.66 92.45 L442.66 87.55 L443.14 82.66 L444.1 77.85 L445.52 73.16 L447.4 68.62 L449.71 64.29 L452.44 60.22 L455.55 56.42 L459.02 52.95 L462.82 49.84 L466.89 47.11 L471.22 44.8 L475.76 42.92 L480.45 41.5 L485.26 40.54 L490.15 40.06 L495.05 40.06 L499.94 40.54 L504.75 41.5 L509.44 42.92 L513.98 44.8 L518.31 47.11 L522.38 49.84 L526.18 52.95 L529.65 56.42 L532.76 60.22 L535.49 64.29 L537.8 68.62 L539.68 73.16 L541.1 77.85 L542.06 82.66 L542.54 87.55 Z M522.56 88.53 L522.28 85.6 L521.7 82.71 L520.85 79.89 L519.72 77.17 L518.33 74.58 L516.7 72.13 L514.83 69.85 L512.75 67.77 L510.47 65.9 L508.02 64.27 L505.43 62.88 L502.71 61.75 L499.89 60.9 L497 60.32 L494.07 60.04 L491.13 60.04 L488.2 60.32 L485.31 60.9 L482.49 61.75 L479.77 62.88 L477.18 64.27 L474.73 65.9 L472.45 67.77 L470.37 69.85 L468.5 72.13 L466.87 74.58 L465.48 77.17 L464.35 79.89 L463.5 82.71 L462.92 85.6 L462.64 88.53 L462.64 91.47 L462.92 94.4 L463.5 97.29 L464.35 100.11 L465.48 102.83 L466.87 105.42 L468.5 107.87 L470.37 110.15 L472.45 112.23 L474.73 114.1 L477.18 115.73 L479.77 117.12 L482.49 118.25 L485.31 119.1 L488.2 119.68 L491.13 119.96 L494.07 119.96 L497 119.68 L499.89 119.1 L502.71 118.25 L505.43 117.12 L508.02 115.73 L510.47 114.1 L512.75 112.23 L514.83 110.15 L516.7 107.87 L518.33 105.42 L519.72 102.83 L520.85 100.11 L521.7 97.29 L522.28 94.4 L522.56 91.47 Z"/>
+        </svg>
       </div>
 
       <div class="footer-bottom">
@@ -1450,7 +1602,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
       <div class="modal-preview-stage">
-        <img src="" alt="" id="modalImg">
+        <img src="" alt="" id="modalImg" width="1200" height="800">
       </div>
       <div class="modal-content-body">
         <div class="modal-category" id="modalCategory">Category</div>
@@ -1476,7 +1628,9 @@
   </div>
 
   <!-- Desktop-only Smooth Cursor Follower -->
-  <div class="veyro-cursor" id="veyroCursor" aria-hidden="true"></div>
+  <div class="veyro-cursor" id="veyroCursor" aria-hidden="true">
+    <span class="cursor-label">View</span>
+  </div>
 
   <!-- Vendor Motion Libraries & App Controllers (Deferred) -->
   <script src="vendor/gsap.min.js" defer></script>

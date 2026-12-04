@@ -6,7 +6,9 @@ const targets = [
   'assets/clients/dental-house-logo.jpg',
   'assets/clients/elewon-logo.jpg',
   'assets/portfolio/dental-house-poster.jpg',
-  'assets/portfolio/vintage-clothing-pos.png'
+  'assets/portfolio/vintage-clothing-pos.png',
+  'assets/portfolio/ats-cv-demo.png',
+  'assets/portfolio/wedding-invite-demo.jpg'
 ];
 
 for (const relPath of targets) {

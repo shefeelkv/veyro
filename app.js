@@ -42,6 +42,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const toastText = document.getElementById('toastText');
   const currentYearSpan = document.getElementById('currentYear');
   const backToTopBtn = document.getElementById('backToTopBtn');
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const themeColorMeta = document.getElementById('themeColorMeta');
+
+  // --- Dark / Light Theme Toggle (persisted in localStorage) ---
+  const syncThemeUI = (theme) => {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isDark ? '#0B0B0C' : '#F6F5F2');
+    }
+    if (themeToggleBtn) {
+      themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+      themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  };
+
+  syncThemeUI(document.documentElement.getAttribute('data-theme') || 'light');
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      syncThemeUI(next);
+      try {
+        localStorage.setItem('veyro_theme', next);
+      } catch (e) {}
+    });
+  }
 
   // --- Dynamic Year ---
   if (currentYearSpan) {
@@ -64,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const navIndicator = document.getElementById('navActiveIndicator');
 
   const updateNavIndicator = (activeLink) => {
-    if (!navMenu || !navIndicator || !activeLink || window.innerWidth < 992) return;
+    if (!navMenu || !navIndicator || !activeLink || window.innerWidth < 1024) return;
     navMenu.classList.add('has-indicator');
     navIndicator.style.width = `${activeLink.offsetWidth}px`;
     navIndicator.style.transform = `translateX(${activeLink.offsetLeft}px)`;
@@ -202,14 +230,14 @@ document.addEventListener('DOMContentLoaded', () => {
     'ats-cv': {
       title: 'ATS-Friendly Executive Resume & CV Suite',
       category: 'Resume & Career Solutions',
-      image: 'assets/portfolio/ats-cv-preview.svg',
+      image: 'assets/portfolio/ats-cv-demo.webp',
       desc: 'Recruiter-tested, 98% ATS pass score curriculum vitae designs. Formatted for high scannability, keyword density, and clean visual hierarchy for freshers and experienced executives alike.',
       service: 'ATS-Friendly CV Making'
     },
     'wedding-invite': {
       title: 'Personalized Wedding & Celebration Portal',
       category: 'Student & Personalized Digital Solutions',
-      image: 'assets/portfolio/wedding-invite-preview.svg',
+      image: 'assets/portfolio/wedding-invite-demo.webp',
       desc: 'Eco-friendly and modern interactive wedding celebration websites featuring live RSVP via WhatsApp, Google Maps venue navigation, couple story galleries, and real-time event countdowns.',
       service: 'Wedding Invitation Websites'
     }

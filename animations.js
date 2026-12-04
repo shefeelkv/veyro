@@ -65,7 +65,15 @@
   function startHeroFloat(gsap) {
     const mock = document.querySelector('.hero-card-mock');
     if (mock) {
-      gsap.to(mock, { y: -7, duration: 3.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      gsap.to(mock, { y: -8, duration: 3.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    }
+    const stage = document.querySelector('.hero-stage');
+    if (stage && window.ScrollTrigger && window.innerWidth >= 1024) {
+      gsap.to(stage, {
+        y: -28,
+        ease: 'none',
+        scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true }
+      });
     }
   }
 
@@ -165,10 +173,10 @@
     });
 
     const isDesk = window.innerWidth >= 768;
-    ['#about .why-grid', '.services-grid', '#why-us .why-grid', '.clients-showcase-grid', '.reviews-grid', '.process-timeline'].forEach((sel) => {
+    ['#about .why-grid', '.services-grid', '#why-us .why-grid', '.clients-showcase-grid', '.reviews-grid'].forEach((sel) => {
       const wrap = document.querySelector(sel);
       if (!wrap) return;
-      Array.from(wrap.children).filter((el) => !el.classList.contains('process-timeline-track')).forEach((card, i) => {
+      Array.from(wrap.children).forEach((card, i) => {
         const dir = isDesk ? i % 3 : 0;
         gsap.from(card, {
           opacity: 0, y: dir === 0 ? 34 : 18, x: dir === 1 ? -26 : dir === 2 ? 26 : 0,
@@ -178,36 +186,90 @@
       });
     });
 
-    // Process timeline draw + step highlight
+    // Sticky Scroll Storytelling Process (vertical line draw + active readout sync)
     const timeline = document.querySelector('.process-timeline');
     const fill = document.getElementById('processTimelineFill');
     const steps = gsap.utils.toArray('.process-step-card');
+    const readoutIdx = document.getElementById('processReadoutIndex');
+    const readoutName = document.getElementById('processReadoutName');
+    const readoutBar = document.getElementById('processReadoutBar');
+
     if (timeline && fill && steps.length) {
-      const mm = gsap.matchMedia();
-      const setSteps = (p) => steps.forEach((s, i) => s.classList.toggle('is-step-active', p >= i / steps.length + 0.05));
-      mm.add('(min-width: 1024px)', () => {
-        gsap.fromTo(fill, { scaleX: 0 }, {
-          scaleX: 1, ease: 'none',
-          scrollTrigger: { trigger: timeline, start: 'top 76%', end: 'bottom 52%', scrub: true, onUpdate: (s) => setSteps(s.progress) }
+      const updateProcessStep = (activeIndex) => {
+        const clamped = Math.max(0, Math.min(steps.length - 1, activeIndex));
+        steps.forEach((step, idx) => {
+          step.classList.toggle('is-step-active', idx <= clamped);
+          step.classList.toggle('is-step-current', idx === clamped);
+        });
+        const currentStep = steps[clamped];
+        if (currentStep && readoutIdx && readoutName) {
+          readoutIdx.textContent = `${currentStep.getAttribute('data-step-index') || `0${clamped + 1}`} / 0${steps.length}`;
+          readoutName.textContent = currentStep.getAttribute('data-step-title') || '';
+        }
+        if (readoutBar) {
+          readoutBar.style.transform = `scaleX(${(clamped + 1) / steps.length})`;
+        }
+      };
+
+      updateProcessStep(0);
+
+      gsap.fromTo(fill, { scaleY: 0 }, {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: timeline,
+          start: 'top 68%',
+          end: 'bottom 68%',
+          scrub: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            const activeIdx = p >= 0.85 ? 3 : p >= 0.56 ? 2 : p >= 0.24 ? 1 : 0;
+            updateProcessStep(activeIdx);
+          }
+        }
+      });
+
+      steps.forEach((step, idx) => {
+        gsap.from(step, {
+          opacity: 0,
+          y: 28,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: step,
+            start: 'top 86%',
+            once: true
+          }
+        });
+
+        ScrollTrigger.create({
+          trigger: step,
+          start: 'top 58%',
+          end: 'bottom 42%',
+          onEnter: () => updateProcessStep(idx),
+          onEnterBack: () => updateProcessStep(idx)
         });
       });
-      mm.add('(max-width: 1023px)', () => {
-        gsap.fromTo(fill, { scaleY: 0 }, {
-          scaleY: 1, ease: 'none',
-          scrollTrigger: { trigger: timeline, start: 'top 78%', end: 'bottom 58%', scrub: true, onUpdate: (s) => setSteps(s.progress) }
-        });
-      });
+
       ScrollTrigger.refresh();
     }
 
-    // Our Work scale-in & image parallax
+    // Our Work clip-path reveal, scale-in & image parallax
     const pCards = gsap.utils.toArray('.portfolio-card');
     if (pCards.length) {
       gsap.from(pCards, {
-        scale: 0.94, y: 26, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.portfolio-grid', start: 'top 85%', once: true }
+        scale: 0.95, y: 26, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '.portfolio-grid', start: 'top 86%', once: true }
       });
       pCards.forEach((card) => {
+        const box = card.querySelector('.portfolio-img-box');
+        if (box) {
+          gsap.fromTo(box, { clipPath: 'inset(10% 0% 0% 0%)' }, {
+            clipPath: 'inset(0% 0% 0% 0%)', duration: 0.85, ease: 'power4.out', clearProps: 'clipPath',
+            scrollTrigger: { trigger: card, start: 'top 86%', once: true }
+          });
+        }
         const img = card.querySelector('.portfolio-img');
         if (!img) return;
         const pid = card.getAttribute('data-project');
@@ -224,6 +286,15 @@
       const st = { v: 0 };
       gsap.to(st, { v: end, duration: 1.1, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(st.v); }, scrollTrigger: { trigger: trig || el, start: 'top 90%', once: true } });
     };
+    document.querySelectorAll('.why-stat-num[data-count-to]').forEach((el) => {
+      const end = parseFloat(el.getAttribute('data-count-to'));
+      const pad = parseInt(el.getAttribute('data-pad') || '0', 10);
+      const dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      const sfx = el.getAttribute('data-suffix') || '';
+      if (!isNaN(end)) {
+        countTo(el, end, (v) => (dec ? v.toFixed(dec) : String(Math.round(v)).padStart(pad, '0')) + sfx, '.why-stats-grid');
+      }
+    });
     const mv = document.querySelector('.metric-chip-val');
     if (mv && mv.textContent.trim() === '100%') countTo(mv, 100, (v) => `${Math.round(v)}%`, '.hero-metric-chips');
     document.querySelectorAll('.rating-badge').forEach((b) => { if (b.textContent.includes('5.0')) countTo(b, 5.0, (v) => `${v.toFixed(1)} Client Rating`, b); });
@@ -284,7 +355,9 @@
         cursor.classList.add('is-visible');
         cx(e.clientX);
         cy(e.clientY);
-        cursor.classList.toggle('is-hovering', Boolean(e.target.closest('a, button, .portfolio-card, .service-card, .client-feature-card')));
+        const onWork = Boolean(e.target.closest('.portfolio-card'));
+        cursor.classList.toggle('is-view', onWork);
+        cursor.classList.toggle('is-hovering', !onWork && Boolean(e.target.closest('a, button, .service-card, .client-feature-card')));
       }, { passive: true });
       document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
     }
@@ -313,11 +386,14 @@
     const draw = () => {
       if (!active) return;
       ctx.clearRect(0, 0, w, h);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const dotClr = isDark ? 'rgba(246,245,242,0.22)' : 'rgba(11,11,12,0.16)';
+      const lineBase = isDark ? '246,245,242' : '26,75,255';
       pts.forEach((p, i) => {
         p.x = (p.x + p.vx + 1) % 1;
         p.y = (p.y + p.vy + 1) % 1;
         const px = p.x * w, py = p.y * h;
-        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillStyle = dotClr;
         ctx.beginPath();
         ctx.arc(px, py, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -326,7 +402,7 @@
           const dx = px - q.x * w, dy = py - q.y * h;
           const dist = Math.hypot(dx, dy);
           if (dist < 130) {
-            ctx.strokeStyle = `rgba(255,255,255,${((1 - dist / 130) * 0.07).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${lineBase},${((1 - dist / 130) * 0.08).toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(px, py);
